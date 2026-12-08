@@ -165,6 +165,7 @@ body[data-nav="dark"] .nav.is-scrolled .nav__inner { background: rgb(30 13 10 / 
 .nav__links a { text-decoration: none; }
 .nav__links a:not(.nav__cta):hover, .nav__links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 .nav__cta { padding: .55rem 1.1rem; border-radius: 99px; background: var(--orange); color: var(--brown); }
+.nav__links .nav__cta[aria-current="page"] { text-decoration: none; }
 
 /* ---------- Section heading ---------- */
 .section-head { display: grid; gap: 1.25rem; max-width: 50rem; margin-bottom: clamp(2.5rem, 7vh, 5rem); }

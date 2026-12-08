@@ -25,7 +25,7 @@ jobs:
       # Only the top-level prototype is served, not the site/ folder or the planning documents.
       - run: |
           mkdir _site
-          cp index.html projects.html _site/
+          cp index.html projects.html contact.html _site/
           cp -r assets _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
