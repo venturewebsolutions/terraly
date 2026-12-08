@@ -32,7 +32,7 @@
   position: absolute; right: var(--gutter); top: 50%; z-index: 1;
   writing-mode: vertical-rl; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(250 241 234 / .8);
 }
-.hero__cue span { display: inline-block; margin-top: .5em; animation: cue 2.2s var(--ease) infinite; }
+.hero__cue span { display: inline-block; margin-top: .5em; text-orientation: upright; animation: cue 2.2s var(--ease) infinite; }
 @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
 /* ---------- Intro ---------- */
