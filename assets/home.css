@@ -95,6 +95,14 @@
 .fit__title { font-weight: 300; font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem); line-height: 1.05; letter-spacing: -.02em; }
 .fit__body { display: grid; gap: 1.75rem; justify-items: start; color: var(--muted); }
 
+/* ---------- Wide photo bands (Who we help, Featured project) ---------- */
+.banner {
+  aspect-ratio: 21 / 9; border-radius: var(--radius); overflow: hidden; background: var(--sage);
+  margin-bottom: clamp(3rem, 8vh, 5rem);
+}
+.banner img { width: 100%; height: 100%; object-fit: cover; }
+.banner--audiences img { object-position: 50% 30%; }
+
 /* ---------- Who we help ---------- */
 .audiences { padding-block: clamp(5rem, 14vh, 10rem); }
 .audience-list { border-top: 1px solid var(--rule); }
@@ -131,6 +139,13 @@
 
 /* ---------- How we work ---------- */
 .process { padding-block: clamp(5rem, 14vh, 10rem); }
+.process__top {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(3rem, 7vw, 7rem); align-items: end;
+  margin-bottom: clamp(3rem, 8vh, 5rem);
+}
+.process__top .section-head { margin-bottom: 0; }
+.process__media { aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; background: var(--moss); }
+.process__media img { width: 100%; height: 100%; object-fit: cover; }
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; counter-reset: step; }
 .step { display: grid; align-content: start; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); position: relative; }
 .step::before {
@@ -144,7 +159,7 @@
 .about { padding-block: clamp(5rem, 14vh, 10rem); }
 .about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; }
 .about__media img {
-  width: 100%; aspect-ratio: 100 / 112; object-fit: cover;
+  width: 100%; aspect-ratio: 100 / 112; object-fit: cover; object-position: 50% 30%;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpolygon points='50,7 91,30.5 91,81.5 50,105 9,81.5 9,30.5' fill='%23000' stroke='%23000' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpolygon points='50,7 91,30.5 91,81.5 50,105 9,81.5 9,30.5' fill='%23000' stroke='%23000' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -196,7 +211,8 @@
 
 /* ---------- Small screens ---------- */
 @media (max-width: 899px) {
-  .intro__body, .project__grid, .about__grid, .fit, .audience { grid-template-columns: minmax(0, 1fr); }
+  .intro__body, .project__grid, .about__grid, .fit, .audience, .process__top { grid-template-columns: minmax(0, 1fr); }
+  .banner { aspect-ratio: 16 / 9; }
   .venn { max-width: 30rem; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .step { padding-block: 1.5rem; grid-template-columns: 3rem 1fr; column-gap: 1rem; }

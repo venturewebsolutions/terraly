@@ -95,6 +95,14 @@
 .case__meta dt { font-size: .75rem; font-weight: 550; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding-top: .2rem; }
 .case__meta dd { color: var(--muted); }
 
+.case__media {
+  justify-self: stretch; margin-top: .75rem;
+  aspect-ratio: 16 / 9; max-height: 30vh; border-radius: var(--radius); overflow: hidden; background: var(--moss);
+}
+.case__media img { width: 100%; height: 100%; object-fit: cover; }
+/* On short screens the header and photo are taller than the screen, so a sticky header would cut the photo off. */
+@media (max-height: 860px) { .case__head { position: static; } }
+
 .case__body { position: relative; display: grid; gap: clamp(2rem, 5vh, 3rem); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
 /* A thin line beside the project that fills as you read through it. */
 .case__body::before, .case__line {

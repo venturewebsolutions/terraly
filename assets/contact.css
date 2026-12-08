@@ -15,6 +15,12 @@
 }
 .book__text { position: sticky; top: 7.5rem; display: grid; gap: 1.1rem; justify-items: start; max-width: 32rem; }
 .book__text .lede { margin-bottom: clamp(1.5rem, 5vh, 3rem); }
+/* Same rounded hexagon crop as the portrait in the Home About section. */
+.book__photo {
+  width: clamp(9rem, 14vw, 12rem); aspect-ratio: 100 / 112; object-fit: cover; object-position: 50% 30%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpolygon points='50,7 91,30.5 91,81.5 50,105 9,81.5 9,30.5' fill='%23000' stroke='%23000' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpolygon points='50,7 91,30.5 91,81.5 50,105 9,81.5 9,30.5' fill='%23000' stroke='%23000' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .book__title { font-weight: 300; font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem); line-height: 1.05; letter-spacing: -.02em; }
 .book__title em { color: var(--em); transition: color .8s var(--ease); }
 .book__text > p:not(.lede) { color: var(--muted); }
