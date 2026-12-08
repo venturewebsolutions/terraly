@@ -22,10 +22,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      # Only the top-level prototype is served, not the site/ folder or the planning documents.
+      # Only the top-level pages and assets are served, so no other file committed here can end up on the public site.
       - run: |
           mkdir _site
-          cp index.html projects.html contact.html _site/
+          cp *.html _site/
           cp -r assets _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
