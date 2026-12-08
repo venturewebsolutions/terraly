@@ -1,0 +1,8 @@
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Operating system and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
