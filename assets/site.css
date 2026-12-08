@@ -139,6 +139,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   padding-bottom: 2px; transition: background-size .3s var(--ease);
 }
 .link:hover { background-size: 0 1px; background-position: 100% 100%; }
+.link:hover .btn__arrow { transform: translateX(4px); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
