@@ -4,6 +4,7 @@
 
   const hero = document.querySelector('[data-hero]');
   const venn = document.querySelector('[data-venn]');
+  const statement = document.querySelector('.intro__statement');
   const cards = [...document.querySelectorAll('[data-stack] > li')];
 
   onScroll((vh) => {
@@ -19,6 +20,14 @@
     hero.style.setProperty('--t', t.toFixed(4));
     hero.toggleAttribute('data-shrunk', t >= 1);
     if (r.bottom > 0 && p < 0.35) navDark = true;
+
+    // Small screens only (see home.css): how far the intro statement overlaps the card, and whether it has passed it.
+    const st = statement.getBoundingClientRect();
+    const cardTop = p * vh * 0.5;
+    const cardBottom = vh - p * vh * 0.06;
+    const swap = clamp((cardTop - st.bottom) / 80);
+    hero.style.setProperty('--dim', (clamp((cardBottom - st.top) / 80) * (1 - swap)).toFixed(3));
+    hero.style.setProperty('--swap', swap.toFixed(3));
 
     const vr = venn.getBoundingClientRect();
     const v = ease(clamp((vh - vr.top) / (vh * 0.75)));

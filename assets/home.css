@@ -7,6 +7,8 @@
 .hero__frame { position: relative; height: 100vh; height: 100svh; min-height: 34rem; overflow: hidden; }
 .hero__media { position: absolute; inset: 0; overflow: hidden; background: var(--moss); }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
+/* Fades in over the hills as the hero shrinks into a card (motion only). It fills the same frame as the hills, so the two cross-fade. */
+.hero__card-photo { position: absolute; inset: 0; opacity: 0; object-position: 70% 40%; }
 .hero__media::after {
   content: ""; position: absolute; inset: 0;
   background:
@@ -188,6 +190,7 @@
 }
 .motion .hero__media img { transform: scale(calc(1.12 - var(--p) * .12)); transform-origin: 75% 50%; }
 .motion .hero__media::after { opacity: calc(1 - var(--p) * .85); }
+.motion .hero__card-photo { opacity: clamp(0, calc((var(--p) - .45) * 2.5), 1); }
 .motion .hero__content { opacity: calc(1 - var(--t)); transform: translateY(calc(var(--t) * -6vh)); }
 .motion .hero__cue { opacity: calc(1 - var(--t) * 2); }
 
@@ -227,4 +230,14 @@
   .motion .intro__lead { align-items: flex-start; padding-top: 18vh; }
   .motion .intro__statement { max-width: none; font-size: clamp(2rem, 8.5vw, 2.6rem); }
   .motion .hero__media img { transform-origin: 50% 80%; }
+  /* Here the intro statement scrolls up across the card. The card fades back while the statement crosses it,
+     so the text stays readable, and the people photo only appears once the statement has passed. */
+  .motion .hero__media { opacity: calc(1 - var(--dim, 0) * .88); }
+  .motion .hero__card-photo {
+    /* Fades in only once the card has finished shrinking, so it is framed for the card rather than the full screen. */
+    top: var(--to-top); left: var(--to-left);
+    width: calc(100% - var(--to-left) - var(--to-right)); height: calc(100% - var(--to-top) - var(--to-bottom));
+    border-radius: var(--radius); object-position: 60% 30%;
+    opacity: var(--swap, 0);
+  }
 }
