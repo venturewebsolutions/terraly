@@ -7,7 +7,9 @@
   const statement = document.querySelector('.intro__statement');
   const lead = document.querySelector('.intro__lead');
   const pin = document.querySelector('.intro__pin');
-  const cards = [...document.querySelectorAll('[data-stack] > li')];
+  const services = document.querySelector('[data-services]');
+  const servicesTrack = services.querySelector('[data-services-track]');
+  const wide = window.matchMedia('(min-width: 900px)');
 
   // Split the statement into letters (inside unbreakable words) so they can change colour one by one.
   // The heading keeps its full text as its accessible name, and the letter spans are hidden from screen readers.
@@ -133,6 +135,17 @@
     settle();
   }
 
+  // When a card's button gets keyboard focus while the section is pinned, scroll the page to where that card is in view,
+  // rather than letting the browser shift the clipped row sideways on its own.
+  services.addEventListener('focusin', (e) => {
+    if (!motion || !wide.matches) return;
+    const card = e.target.closest('.service');
+    if (!card) return;
+    card.parentElement.parentElement.scrollLeft = 0;
+    const top = services.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + card.offsetLeft, behavior: 'instant' });
+  });
+
   onScroll((vh) => {
     if (!motion) return hero.getBoundingClientRect().bottom > 80;
 
@@ -175,15 +188,18 @@
     mid.style.opacity = clamp((v - 0.7) / 0.3).toFixed(3);
     venn.querySelectorAll('[data-t="a"], [data-t="b"]').forEach((l) => { l.style.opacity = (1 - clamp((v - 0.75) / 0.25) * 0.15).toFixed(3); });
 
-    // Each card shrinks and dims a little as the next one slides over it.
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      const stickyTop = parseFloat(getComputedStyle(card).top) || 0;
-      const gap = next.getBoundingClientRect().top - (stickyTop + 20);
-      const k = clamp(1 - gap / (vh * 0.6));
-      card.style.setProperty('--k', k.toFixed(4));
-    });
+    // What we do (wide screens, see home.css): the cards move left by as much as the page has scrolled into the
+    // pinned section, until the last card sits where the first one started.
+    if (wide.matches) {
+      const first = servicesTrack.firstElementChild;
+      const travel = Math.max(0, servicesTrack.scrollWidth - first.offsetWidth);
+      services.style.setProperty('--travel', `${travel}px`);
+      const x = Math.min(travel, Math.max(0, -services.getBoundingClientRect().top));
+      servicesTrack.style.transform = `translateX(${-x}px)`;
+    } else {
+      services.style.removeProperty('--travel');
+      servicesTrack.style.transform = '';
+    }
 
     return navDark;
   });
