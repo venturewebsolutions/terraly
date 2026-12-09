@@ -90,7 +90,7 @@
 .intro__statement em { font-weight: 600; letter-spacing: 0; }
 /* With motion on, home.js splits the statement into letters that turn from olive to moss as it scrolls in. */
 .intro__statement .word { white-space: nowrap; }
-.intro__statement .ch { color: var(--olive); transition: color .25s; }
+.intro__statement .ch { color: var(--sage); transition: color .25s; }
 .intro__statement .ch.is-on { color: var(--moss); }
 .intro__body {
   display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
