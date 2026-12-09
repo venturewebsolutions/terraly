@@ -5,6 +5,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Host Grotesk";
+  src: url("fonts/host-grotesk-italic-var.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: "Lora";
   src: url("fonts/lora-400.woff2") format("woff2");
   font-weight: 400;
@@ -27,6 +34,20 @@
   font-family: "Lora";
   src: url("fonts/lora-500-italic.woff2") format("woff2");
   font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora-600-italic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora-700-italic.woff2") format("woff2");
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
@@ -56,6 +77,8 @@
   --accent: var(--moss);
   --em: var(--olive);
   --rule: rgb(30 13 10 / .16);
+  --eyebrow: var(--moss);
+  --eyebrow-dot: var(--orange);
 }
 
 /* With motion on, the body carries the theme of the section in the middle of
@@ -64,10 +87,12 @@
 html:not(.motion) [data-theme="moss"], body[data-theme="moss"] {
   --bg: var(--moss); --fg: var(--chalk); --muted: rgb(250 241 234 / .82);
   --accent: var(--sage); --em: var(--lilac); --rule: rgb(250 241 234 / .2);
+  --eyebrow: var(--lilac); --eyebrow-dot: var(--lilac);
 }
 html:not(.motion) [data-theme="brown"], body[data-theme="brown"] {
   --bg: var(--brown); --fg: var(--chalk); --muted: rgb(250 241 234 / .78);
   --accent: var(--lilac); --em: var(--lilac); --rule: rgb(250 241 234 / .18);
+  --eyebrow: var(--lilac); --eyebrow-dot: var(--lilac);
 }
 html:not(.motion) [data-theme="sage"], body[data-theme="sage"] {
   --bg: var(--sage); --fg: var(--brown); --muted: rgb(30 13 10 / .8);
@@ -104,21 +129,25 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .skip:focus { top: 1rem; }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
 
+/* Moss text and an orange dot on light sections, lilac on dark ones (theme variables above). */
 .eyebrow {
-  display: inline-flex; align-items: center; gap: .6em;
-  font-size: .78rem; font-weight: 550; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--accent);
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: 1.5rem; font-style: italic; font-weight: 400;
+  color: var(--eyebrow);
   transition: color .8s var(--ease);
 }
-.eyebrow::after { content: "↘"; font-size: 1.1em; letter-spacing: 0; }
-.eyebrow--light { color: var(--chalk); }
+.eyebrow::before {
+  content: ""; flex: none; width: .625rem; height: .625rem; border-radius: 50%;
+  background: var(--eyebrow-dot);
+  transition: background-color .8s var(--ease);
+}
 
 .h2 {
-  font-family: var(--sans); font-weight: 300;
-  font-size: clamp(2.2rem, 1.3rem + 3.2vw, 4.25rem);
+  font-family: var(--sans); font-weight: 400;
+  font-size: clamp(2.2rem, 1rem + 5vw, 5rem);
   line-height: 1.04; letter-spacing: -.02em;
 }
-.h2 em { color: var(--em); transition: color .8s var(--ease); }
+.h2 em { font-weight: 500; color: var(--em); transition: color .8s var(--ease); }
 
 .lede { font-size: clamp(1.2rem, 1rem + .6vw, 1.45rem); line-height: 1.45; }
 
@@ -184,8 +213,9 @@ body[data-nav="dark"] .nav.is-scrolled .nav__inner { background: rgb(30 13 10 / 
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.5rem;
   color: var(--chalk);
 }
-.closing__title { font-weight: 400; font-size: clamp(2.6rem, 1rem + 5.4vw, 6.4rem); line-height: 1; letter-spacing: -.025em; }
-.closing__content p { max-width: 32rem; font-size: 1.15rem; color: rgb(250 241 234 / .92); margin-bottom: .5rem; }
+.closing__title { max-width: 9.5em; font-weight: 500; font-size: clamp(2.2rem, 1rem + 5vw, 5rem); line-height: 1; letter-spacing: -.025em; }
+.closing__title em { font-weight: 700; }
+.closing__content p { max-width: 35em; font-size: 1rem; color: rgb(250 241 234 / .92); margin-bottom: .5rem; }
 
 /* ---------- Footer ---------- */
 .footer { padding-block: clamp(3rem, 8vh, 5rem); }

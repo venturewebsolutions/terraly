@@ -1,62 +1,113 @@
 /* Home page only. Shared styles (fonts, palette, nav, buttons, closing, footer) are in site.css. */
 
-.audience__title em, .fit__title em { color: var(--em); transition: color .8s var(--ease); }
-
 /* ---------- Hero ---------- */
 .hero { position: relative; }
 .hero__frame { position: relative; height: 100vh; height: 100svh; min-height: 34rem; overflow: hidden; }
 .hero__media { position: absolute; inset: 0; overflow: hidden; background: var(--moss); }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
-/* Fades in over the hills as the hero shrinks into a card (motion only). It fills the same frame as the hills, so the two cross-fade. */
+/* Fades in over the landscape as the hero shrinks into a card (motion only). It fills the same frame as the landscape, so the two cross-fade. */
 .hero__card-photo { position: absolute; inset: 0; opacity: 0; }
-.hero__media::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgb(30 13 10 / .35) 0%, rgb(30 13 10 / 0) 30%),
-    linear-gradient(0deg, rgb(30 13 10 / .78) 0%, rgb(30 13 10 / .35) 55%, rgb(30 13 10 / .15) 100%);
-}
+.hero__media::after { content: ""; position: absolute; inset: 0; background: rgb(52 55 10 / .4); }
 .hero__content {
   position: relative; z-index: 1; height: 100%;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.25rem, 3vh, 2rem);
-  padding-bottom: clamp(2.5rem, 9vh, 6rem);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 7vh, 6.5rem);
+  padding-top: 6rem; padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
   color: var(--chalk);
 }
+.hero__main { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem 3rem; }
+.hero__text { display: grid; justify-items: start; gap: 1.5rem 0; max-width: 36rem; }
+/* Sized by screen height as well as width, so the three lines, the card and the strip fit on a short laptop screen. */
 .hero__title {
-  font-weight: 400; font-size: clamp(2.6rem, 1rem + 5.6vw, 6.6rem);
-  line-height: 1; letter-spacing: -.025em; max-width: 13em;
+  font-weight: 500; font-size: clamp(2.75rem, min(1rem + 6vw, 12svh), 6.875rem);
+  line-height: 1.06; letter-spacing: -.02em;
 }
-.hero__title em { font-weight: 400; letter-spacing: -.01em; }
-.hero__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
-.hero__sub { max-width: 34rem; font-size: clamp(1.05rem, .95rem + .35vw, 1.25rem); line-height: 1.5; color: rgb(250 241 234 / .92); }
-.hero__cue {
-  position: absolute; right: var(--gutter); top: 50%; z-index: 1;
-  writing-mode: vertical-rl; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(250 241 234 / .8);
+.hero__sub { max-width: 36rem; font-size: 1rem; line-height: 1.55; }
+.hero__text .btn { margin-top: .5rem; }
+
+/* The changing word: every word sits in the same grid cell, so the box is as wide as the longest one.
+   home.js moves .is-on along; the outgoing word slides up and out of the clipped line as the next one rises in. */
+.hero__word {
+  display: inline-grid; vertical-align: baseline;
+  clip-path: inset(-.05em -.3em -.22em -.1em);
 }
-.hero__cue span { display: inline-block; margin-top: .5em; text-orientation: upright; animation: cue 2.2s var(--ease) infinite; }
-@keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.hero__word em {
+  grid-area: 1 / 1; font-weight: 700; letter-spacing: 0;
+  transform: translateY(135%); visibility: hidden;
+  transition: transform .7s var(--ease), visibility 0s .7s;
+}
+.hero__word em.is-on { transform: none; visibility: visible; transition: transform .7s var(--ease); }
+.hero__word em.is-off { transform: translateY(-135%); }
+
+.hero__strip {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding-top: 1.5rem; border-top: .5px solid var(--chalk);
+  font-size: 1rem; line-height: 1.55; text-transform: capitalize;
+}
+
+/* Opportunity breakdown: three figures from Project 1 that slide past with the arrows or a swipe. */
+/* Each bar fills the space beside its figure in proportion to the largest figure, --max. */
+.opps {
+  --max: 30;
+  flex: none; width: 21rem; display: grid; gap: .75rem;
+  padding: .5rem 1rem 1rem; border-radius: 1.5rem;
+  background: rgb(250 241 234 / .18);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.opps__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; border-bottom: .5px solid var(--chalk); }
+.opps__title { font-family: var(--sans); font-size: 2.0625rem; font-weight: 300; line-height: 1.14; letter-spacing: 0; }
+.opps__serif { font-family: var(--serif); font-weight: 500; }
+.opps__nav { display: flex; gap: .5rem; }
+.opps__arrow {
+  display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  border: .25rem solid var(--chalk); border-radius: 50%;
+  background: var(--moss); color: var(--chalk);
+  font: 600 .875rem/1 var(--sans); cursor: pointer;
+  transition: background-color .2s;
+}
+.opps__arrow:hover { background: var(--brown); }
+.opps__viewport { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.opps__viewport.is-dragging { cursor: grabbing; }
+.opps__track { display: flex; transition: transform .5s var(--ease); }
+.opps__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.opps__bar { flex: 1; height: 3rem; background: linear-gradient(var(--bar), var(--bar)) left / 0 100% no-repeat; }
+/* The bar grows from nothing as its figure slides in, and empties once the figure has left the card. */
+.opps__slide.is-current .opps__bar { background-size: calc(var(--v) / var(--max) * 100%) 100%; }
+.motion .opps__slide.is-current .opps__bar { transition: background-size .9s var(--ease) .15s; }
+.motion .opps__track.is-jumping .opps__bar { transition: none; }
+.opps__figure { display: grid; gap: .5rem; width: 9.5rem; }
+.opps__figure strong { font-family: var(--serif); font-weight: 400; font-size: 1.875rem; line-height: .94; }
+.opps__figure span { font-size: .75rem; font-weight: 300; line-height: 1.14; }
+.opps__link { display: inline-flex; gap: .25rem; justify-self: start; color: var(--chalk); text-decoration: none; line-height: 1.14; }
+.opps__link:hover .btn__arrow { transform: translateX(4px); }
 
 /* ---------- Intro ---------- */
 .intro__lead { padding-block: clamp(5rem, 14vh, 9rem) clamp(2rem, 6vh, 4rem); }
 .intro__statement {
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem); line-height: 1.08; letter-spacing: -.02em;
-  max-width: 14em;
+  font-family: var(--sans); font-weight: 400;
+  font-size: clamp(2.2rem, 1rem + 5vw, 5rem); line-height: 1.06; letter-spacing: -.02em;
+  max-width: 14em; color: var(--moss);
 }
-.intro__statement em { color: var(--olive); }
+.intro__statement em { font-weight: 600; letter-spacing: 0; }
+/* With motion on, home.js splits the statement into letters that turn from olive to moss as it scrolls in. */
+.intro__statement .word { white-space: nowrap; }
+.intro__statement .ch { color: var(--olive); transition: color .25s; }
+.intro__statement .ch.is-on { color: var(--moss); }
 .intro__body {
   display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  padding-bottom: clamp(5rem, 14vh, 10rem);
+  padding-block: clamp(5rem, 14vh, 10rem);
 }
-.intro__text { display: grid; gap: 1.4rem; max-width: 34rem; }
-.intro__text p:not(.lede) { color: var(--muted); }
+.intro__text { display: grid; gap: 1.5rem; max-width: 39rem; }
+.intro__title { font-family: var(--sans); font-weight: 400; font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem); line-height: 1.2; }
+.intro__title em { font-weight: 500; color: var(--em); transition: color .8s var(--ease); }
+.intro__text p { font-size: 1rem; line-height: 1.55; }
 
 .venn svg { width: 100%; height: auto; overflow: visible; }
 .venn__a { fill: var(--sage); }
 .venn__b { fill: var(--lilac); }
 .venn__mid { fill: var(--orange); }
-.venn__label { font-family: var(--sans); font-size: 19px; font-weight: 500; fill: var(--brown); }
-.venn__label--mid { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 22px; opacity: 0; }
+.venn__label { font-family: var(--sans); font-size: 20px; font-weight: 700; fill: var(--moss); }
+.venn__label--mid { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 24px; fill: var(--brown); opacity: 0; }
 
 /* ---------- What we do ---------- */
 .services { padding-block: clamp(5rem, 14vh, 10rem); }
@@ -95,15 +146,8 @@
   border-top: 1px solid var(--rule);
 }
 .fit__title { font-weight: 300; font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem); line-height: 1.05; letter-spacing: -.02em; }
+.fit__title em { color: var(--em); transition: color .8s var(--ease); }
 .fit__body { display: grid; gap: 1.75rem; justify-items: start; color: var(--muted); }
-
-/* ---------- Wide photo bands (Who we help, Featured project) ---------- */
-.banner {
-  aspect-ratio: 21 / 9; border-radius: var(--radius); overflow: hidden; background: var(--sage);
-  margin-bottom: clamp(3rem, 8vh, 5rem);
-}
-.banner img { width: 100%; height: 100%; object-fit: cover; }
-.banner--audiences img { object-position: 50% 30%; }
 
 /* ---------- Who we help ---------- */
 .audiences { padding-block: clamp(5rem, 14vh, 10rem); }
@@ -113,6 +157,7 @@
   padding-block: clamp(1.75rem, 4vh, 2.75rem); border-bottom: 1px solid var(--rule);
 }
 .audience__title { font-weight: 300; font-size: clamp(1.7rem, 1.1rem + 1.9vw, 2.75rem); line-height: 1.1; letter-spacing: -.015em; }
+.audience__title em { color: var(--em); transition: color .8s var(--ease); }
 .audience p { max-width: 32rem; color: var(--muted); font-size: 1.1rem; }
 
 /* ---------- Featured project ---------- */
@@ -123,21 +168,35 @@
 .project__meta { font-size: .9rem; letter-spacing: .02em; }
 .project__links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: .75rem; }
 
-.stats__label { font-size: .95rem; color: var(--muted); margin-bottom: 1.5rem; }
-.stats dl { display: grid; gap: clamp(1.5rem, 4vh, 2.25rem); }
-.stat {
-  display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .25rem 1.5rem;
+/* Results graphic: a paper card raised over a landscape photo of the same size, which sits a little below and to the right. */
+.results { --offset: clamp(1rem, 2.5vw, 2rem); position: relative; padding: 0 var(--offset) var(--offset) 0; }
+.results__photo { position: absolute; inset: var(--offset) 0 0 var(--offset); width: calc(100% - var(--offset)); height: calc(100% - var(--offset)); object-fit: cover; border-radius: 1.5rem; }
+.results__card {
+  position: relative;
+  container-type: inline-size;
+  display: grid; gap: 2rem; padding: 1.5rem; border-radius: 1.5rem;
+  background: var(--brown) url("img/project-graphic-paper.webp") center / cover;
+  color: var(--chalk);
+  box-shadow: 0 1.75rem 3.5rem rgb(30 13 10 / .45), 0 .5rem 1rem rgb(30 13 10 / .25);
 }
-.stat__num {
-  font-family: var(--serif); font-weight: 500; color: var(--orange);
-  font-size: clamp(3.4rem, 2rem + 4vw, 5.75rem); line-height: .95; letter-spacing: -.03em;
-  min-width: 2.4em; font-variant-numeric: tabular-nums;
+.results__title {
+  padding-bottom: 1rem; border-bottom: .5px solid var(--chalk);
+  font-size: clamp(1.25rem, 5.2cqi, 1.875rem); line-height: 1.2;
 }
-.stat dd { font-size: 1.1rem; }
-.stat__bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgb(250 241 234 / .12); overflow: hidden; margin-top: .6rem; }
-.stat__bar span { display: block; height: 100%; width: calc(var(--v) * 1% * var(--fill, 1) / .4); max-width: 100%; border-radius: inherit; background: var(--orange); transition: width 1.4s var(--ease); }
-.stat:nth-child(2) .stat__bar span { background: var(--lilac); }
-.stat:nth-child(3) .stat__bar span { background: var(--sage); }
+.results__body { display: flex; align-items: center; gap: 1.5rem; }
+.results__donut { flex: 0 1 50%; min-width: 0; }
+.results__list { display: grid; gap: 1rem; }
+.results__item { display: grid; grid-template-columns: auto 2.2em minmax(0, 1fr); align-items: center; column-gap: 1rem; font-size: clamp(1.75rem, 8cqi, 3rem); }
+.results__item dt { font-family: var(--serif); font-weight: 500; line-height: 1.2; }
+.results__item dd { margin: 0 0 0 -.75rem; font-size: clamp(.8125rem, 2.7cqi, 1rem); font-weight: 300; line-height: 1.14; color: var(--chalk); }
+.results__key { width: 1.25rem; height: auto; }
+.results__item--moss dt { color: var(--moss); }
+.results__item--chalk dt { color: var(--chalk); }
+.results__item--lilac dt { color: var(--lilac); }
+@container (max-width: 28rem) {
+  .results__body { flex-direction: column; align-items: start; }
+  .results__donut { width: 60%; align-self: center; }
+}
 
 /* ---------- How we work ---------- */
 .process { padding-block: clamp(5rem, 14vh, 10rem); }
@@ -147,15 +206,17 @@
 }
 .process__top .section-head { margin-bottom: 0; }
 .process__media { aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; background: var(--moss); }
-.process__media img { width: 100%; height: 100%; object-fit: cover; }
+.process__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.process .h2 { color: var(--moss); }
+.process .h2 em { color: var(--orange); }
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; counter-reset: step; }
-.step { display: grid; align-content: start; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); position: relative; }
+.step { display: grid; align-content: start; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--olive); position: relative; }
 .step::before {
-  content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--orange);
+  content: ""; position: absolute; top: calc(-.25rem - .5px); left: 0; width: .5rem; height: .5rem; border-radius: 50%; background: var(--orange);
 }
-.step__num { font-family: var(--serif); font-size: 1rem; color: var(--muted); }
-.step__title { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
-.step p { color: var(--muted); font-size: 1rem; }
+.step__num { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; line-height: 1.2; color: var(--orange); }
+.step__title { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.875rem; line-height: 1.2; color: var(--moss); }
+.step p { color: var(--moss); font-size: 1rem; line-height: 1.55; }
 
 /* ---------- About ---------- */
 .about { padding-block: clamp(5rem, 14vh, 10rem); }
@@ -167,6 +228,9 @@
 }
 .about__text { display: grid; gap: 1.3rem; justify-items: start; max-width: 38rem; }
 .about__text > p:not(.lede):not(.eyebrow) { color: var(--muted); }
+.about__text .lede { font-size: 1.25rem; }
+.about__text .lede em { font-family: var(--sans); font-weight: 700; }
+.about .h2 { color: var(--moss); }
 
 /* =========================================================
    Scroll-driven motion (see site.css). Only applies with the
@@ -175,13 +239,18 @@
 
 /* Hero: the photo shrinks from full-bleed into a rounded card on the right
    (on small screens, at the bottom), while the intro statement scrolls in. */
-.motion .hero { height: 240vh; }
+/* --pin is the extra scroll during which the card and statement hold still while the statement's letters change colour. */
+.motion { --pin: 100vh; }
+.motion .hero { height: calc(240vh + var(--pin)); }
 .motion .hero__frame { position: sticky; top: 0; }
+/* The statement beside the card needs about 8.4em for its longest line ("and sustainability"), so the card starts
+   far enough right to leave that room, between 52% and 58% of the way across. If that isn't enough, the statement shrinks. */
+.motion { --intro-left: clamp(52vw, calc(8.4 * min(5rem, 1rem + 5vw) + 2 * var(--gutter) + 2rem), 58vw); }
 .motion .hero {
   --p: 0; --t: 0;
-  --to-top: 15vh; --to-right: var(--gutter); --to-bottom: 15vh; --to-left: 52vw;
+  --to-top: 15vh; --to-right: var(--gutter); --to-bottom: 15vh; --to-left: var(--intro-left);
 }
-.motion .hero__media {
+.motion .hero__frame {
   clip-path: inset(
     calc(var(--p) * var(--to-top)) calc(var(--p) * var(--to-right))
     calc(var(--p) * var(--to-bottom)) calc(var(--p) * var(--to-left))
@@ -199,16 +268,18 @@
   opacity: clamp(0, calc((var(--p) - .65) * 3.5), 1);
 }
 .motion .hero__content { opacity: calc(1 - var(--t)); transform: translateY(calc(var(--t) * -6vh)); }
-.motion .hero__cue { opacity: calc(1 - var(--t) * 2); }
 
-.motion .intro { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
-.motion .intro__lead {
+.motion .intro { position: relative; z-index: 1; margin-top: calc(-100vh - var(--pin)); margin-top: calc(-100svh - var(--pin)); }
+.motion .intro__lead { height: calc(100vh + var(--pin)); height: calc(100svh + var(--pin)); padding-block: 0; }
+.motion .intro__pin {
+  position: sticky; top: 0;
   height: 100vh; height: 100svh; min-height: 34rem;
-  display: flex; align-items: center; padding-block: 0;
+  display: flex; align-items: center;
 }
-.motion .intro__statement { max-width: calc(52vw - 2 * var(--gutter) - 2rem); }
-.motion .hero__frame { pointer-events: none; }
-.motion .hero__frame a { pointer-events: auto; }
+.motion .intro__statement {
+  max-width: calc(var(--intro-left) - 2 * var(--gutter) - 2rem);
+  font-size: min(clamp(2.2rem, 1rem + 5vw, 5rem), calc((var(--intro-left) - 2 * var(--gutter) - 2rem) / 8.4));
+}
 .motion .hero[data-shrunk] .hero__content { visibility: hidden; }
 
 .motion .audience:nth-child(2), .motion .step:nth-child(2) { transition-delay: .08s; }
@@ -216,13 +287,11 @@
 .motion .step:nth-child(4) { transition-delay: .24s; }
 .motion .step:nth-child(5) { transition-delay: .32s; }
 
-/* Stats fill once they come into view */
-.motion [data-stats]:not(.is-in) .stat__bar span { --fill: 0; }
-
 /* ---------- Small screens ---------- */
 @media (max-width: 899px) {
+  .hero__main { flex-direction: column; align-items: stretch; }
+  .opps { width: 100%; max-width: 24rem; }
   .intro__body, .project__grid, .about__grid, .fit, .audience, .process__top { grid-template-columns: minmax(0, 1fr); }
-  .banner { aspect-ratio: 16 / 9; }
   .venn { max-width: 30rem; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .step { padding-block: 1.5rem; grid-template-columns: 3rem 1fr; column-gap: 1rem; }
@@ -232,13 +301,24 @@
   .card__art { width: 7rem; justify-self: end; grid-row: 1; margin-bottom: -2.5rem; }
 }
 @media (max-width: 699px) {
-  .hero__cue { display: none; }
+  .hero__title { font-size: clamp(2.5rem, min(12vw, 7svh), 3.5rem); }
+  .hero__text { gap: 1rem; }
+  .hero__content { gap: clamp(1.25rem, 3.5svh, 2rem); }
+  .opps__title { font-size: 1.75rem; }
+  .hero__strip { padding-top: 1rem; font-size: .875rem; line-height: 1.3; }
+  .hero__strip li:nth-child(2) { text-align: center; }
+  .hero__strip li:last-child { text-align: right; }
   .motion .hero { --to-top: 50vh; --to-right: var(--gutter); --to-bottom: 6vh; --to-left: var(--gutter); }
-  .motion .intro__lead { align-items: flex-start; padding-top: 18vh; }
+  .motion .intro__pin { align-items: flex-start; padding-top: 18vh; }
   .motion .intro__statement { max-width: none; font-size: clamp(2rem, 8.5vw, 2.6rem); }
   .motion .hero__media img { transform-origin: 50% 80%; }
   /* Here the intro statement scrolls up across the card. The card fades back while the statement crosses it,
      so the text stays readable, and the people photo only appears once the statement has passed. */
   .motion .hero__media { opacity: calc(1 - var(--dim, 0) * .88); }
   .motion .hero__card-photo { opacity: var(--swap, 0); }
+}
+/* Short phones (iPhone SE and similar): the strip is dropped so the heading, card and button still fit on one screen. */
+@media (max-width: 699px) and (max-height: 740px) {
+  .hero__strip { display: none; }
+  .hero__text { gap: .75rem; }
 }

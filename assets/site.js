@@ -41,14 +41,17 @@
     });
   }
 
-  // The section crossing the middle of the screen sets the page colours.
+  // The themed element crossing the middle of the screen sets the page colours.
+  // Nested elements come after their parent in document order, so taking the
+  // last match lets a themed block inside a section override the section.
   function currentTheme(vh) {
     const mid = vh / 2;
-    for (const section of themed) {
-      const r = section.getBoundingClientRect();
-      if (r.top <= mid && r.bottom > mid) return section.dataset.theme;
+    let theme = 'chalk';
+    for (const el of themed) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) theme = el.dataset.theme;
     }
-    return 'chalk';
+    return theme;
   }
 
   const darkThemes = new Set(['moss', 'brown']);

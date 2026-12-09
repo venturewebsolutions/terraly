@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#FAF1EA">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/host-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/lora-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-hills.webp" as="image" media="(min-width: 700px)">
+  <link rel="preload" href="assets/fonts/lora-700-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-landscape-04.webp" as="image" media="(min-width: 700px)">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/home.css">
   <script>
@@ -64,50 +64,87 @@
       <div class="hero__frame">
         <div class="hero__media">
           <picture>
-            <source media="(max-width: 699px)" srcset="assets/img/hero-hills-portrait.webp">
-            <img src="assets/img/hero-hills.webp" alt="" width="2000" height="1439">
+            <source media="(max-width: 699px)" srcset="assets/img/hero-landscape-04-portrait.webp">
+            <img src="assets/img/hero-landscape-04.webp" alt="" width="1920" height="1398">
           </picture>
-          <img class="hero__card-photo" src="assets/img/hero-insitu-2.webp" alt="" width="848" height="848" loading="lazy">
+          <img class="hero__card-photo" src="assets/img/hero-insitu-1.webp" alt="" width="1195" height="896" loading="lazy">
         </div>
         <div class="hero__content wrap">
-          <p class="eyebrow eyebrow--light">Sustainable procurement consultancy</p>
-          <h1 id="hero-title" class="hero__title">
-            <span class="light">Uncovering the</span> <em>commercial value</em> <span class="light">of sustainable supply chains.</span>
-          </h1>
-          <div class="hero__foot">
-            <p class="hero__sub">Terraly is an independent consultancy that brings procurement and sustainability teams together to drive both cost savings and sustainable outcomes.</p>
-            <a class="btn" href="contact.html">Book a call <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <div class="hero__main">
+            <div class="hero__text">
+              <h1 id="hero-title" class="hero__title">
+                Unearthing Possibilities to
+                <span class="sr-only">save, grow, de-risk, comply and lead</span>
+                <span class="hero__word" data-words aria-hidden="true"><em class="is-on">Save</em><em>Grow</em><em>De-risk</em><em>Comply</em><em>Lead</em></span>
+              </h1>
+              <p class="hero__sub">Terraly is an independent consultancy that brings procurement and sustainability teams together to drive both cost savings and sustainable outcomes.</p>
+              <a class="btn" href="contact.html">Get in touch <span class="btn__arrow" aria-hidden="true">→</span></a>
+            </div>
+            <!-- Project 1's figures are opportunities identified, not realised results (decision D14). -->
+            <section class="opps" data-opps aria-roledescription="carousel" aria-labelledby="opps-title">
+              <div class="opps__head">
+                <h2 id="opps-title" class="opps__title"><span class="light">Opportunity</span> <span class="opps__serif">Breakdown.</span></h2>
+                <div class="opps__nav">
+                  <button class="opps__arrow" type="button" data-opps-prev aria-label="Previous figure"><span aria-hidden="true">←</span></button>
+                  <button class="opps__arrow" type="button" data-opps-next aria-label="Next figure"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+              <div class="opps__viewport" aria-live="polite">
+                <ul class="opps__track">
+                  <li class="opps__slide" style="--v: 30; --bar: var(--orange)" aria-roledescription="slide" aria-label="1 of 3">
+                    <span class="opps__bar" aria-hidden="true"></span>
+                    <p class="opps__figure"><strong>30%</strong> <span>Cash flow improvement potential</span></p>
+                  </li>
+                  <li class="opps__slide" style="--v: 10; --bar: var(--lilac)" aria-roledescription="slide" aria-label="2 of 3">
+                    <span class="opps__bar" aria-hidden="true"></span>
+                    <p class="opps__figure"><strong>10%</strong> <span>Cost savings potential</span></p>
+                  </li>
+                  <li class="opps__slide" style="--v: 20; --bar: var(--sage)" aria-roledescription="slide" aria-label="3 of 3">
+                    <span class="opps__bar" aria-hidden="true"></span>
+                    <p class="opps__figure"><strong>20%</strong> <span>Scope&nbsp;3 emissions reduction potential</span></p>
+                  </li>
+                </ul>
+              </div>
+              <a class="opps__link" href="projects.html#project-1">Read case study <span class="btn__arrow" aria-hidden="true">→</span></a>
+            </section>
           </div>
+          <ul class="hero__strip">
+            <li>Fresh perspectives</li>
+            <li>Expert consultancy</li>
+            <li>Sustainable progress</li>
+          </ul>
         </div>
-        <p class="hero__cue" aria-hidden="true">Scroll <span>↓</span></p>
       </div>
     </section>
 
     <!-- 2. Intro -->
     <section class="intro" data-theme="chalk" aria-labelledby="intro-title">
       <div class="intro__lead wrap">
-        <h2 id="intro-title" class="intro__statement">
-          Where others see <em>competing priorities</em>, we see <em>possibility.</em>
-        </h2>
-      </div>
-      <div class="intro__body wrap">
-        <div class="intro__text">
-          <p class="lede" data-reveal>Terraly is here to help procurement and sustainability work as one. When they do, sustainable buying can save you money, not just cost it.</p>
-          <p data-reveal>We're fluent in both the commercial language of procurement and the depth of sustainability, so we can get each team speaking the other's language and help everyone hit their targets.</p>
+        <div class="intro__pin">
+          <h2 id="intro-title" class="intro__statement">Terraly is here to help <em>procurement</em> and <em>sustainability</em> work as <em>one.</em></h2>
         </div>
-        <figure class="venn" data-venn aria-hidden="true">
-          <svg viewBox="0 0 600 380">
-            <defs>
-              <clipPath id="venn-clip"><circle data-c="a" cx="150" cy="190" r="150"/></clipPath>
-            </defs>
-            <circle class="venn__a" data-c="a" cx="150" cy="190" r="150"/>
-            <circle class="venn__b" data-c="b" cx="450" cy="190" r="150"/>
-            <circle class="venn__mid" data-c="b" cx="450" cy="190" r="150" clip-path="url(#venn-clip)"/>
-            <text class="venn__label" data-t="a" x="80" y="196" text-anchor="middle">Procurement</text>
-            <text class="venn__label" data-t="b" x="520" y="196" text-anchor="middle">Sustainability</text>
-            <text class="venn__label venn__label--mid" data-t="mid" x="300" y="184" text-anchor="middle"><tspan x="300">Common</tspan><tspan x="300" dy="26">ground</tspan></text>
-          </svg>
-        </figure>
+      </div>
+      <div class="intro__more" data-theme="moss">
+        <div class="intro__body wrap">
+          <figure class="venn" data-venn aria-hidden="true">
+            <svg viewBox="0 0 600 380">
+              <defs>
+                <clipPath id="venn-clip"><circle data-c="a" cx="150" cy="190" r="150"/></clipPath>
+              </defs>
+              <circle class="venn__a" data-c="a" cx="150" cy="190" r="150"/>
+              <circle class="venn__b" data-c="b" cx="450" cy="190" r="150"/>
+              <circle class="venn__mid" data-c="b" cx="450" cy="190" r="150" clip-path="url(#venn-clip)"/>
+              <text class="venn__label" data-t="a" x="80" y="196" text-anchor="middle">Procurement</text>
+              <text class="venn__label" data-t="b" x="520" y="196" text-anchor="middle">Sustainability</text>
+              <text class="venn__label venn__label--mid" data-t="mid" x="300" y="182" text-anchor="middle"><tspan x="300">Common</tspan><tspan x="300" dy="29">ground</tspan></text>
+            </svg>
+          </figure>
+          <div class="intro__text">
+            <h2 class="intro__title" data-reveal>Where others see <em>competing priorities</em>, we see <em>possibility</em></h2>
+            <p data-reveal>From ideas and roadmaps to supplier engagement and delivery, we connect procurement and sustainability teams to uncover commercial value. Through sustainable buying, stronger supplier relationships and fresh opportunities for innovation, we help businesses achieve their cost and sustainability targets.</p>
+            <p data-reveal>We're fluent in both the commercial language of procurement and the depth of sustainability, so we can get each team speaking the other's language and help everyone hit their targets.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -172,9 +209,6 @@
           <p class="eyebrow">Who we help</p>
           <h2 id="audiences-title" class="h2">Who we <em>work with</em></h2>
         </header>
-        <div class="banner banner--audiences" data-reveal>
-          <img src="assets/img/audiences-workshop.webp" alt="" width="2000" height="1125" loading="lazy">
-        </div>
         <ul class="audience-list">
           <li class="audience" data-reveal>
             <h3 class="audience__title">Procurement <em>leaders</em></h3>
@@ -194,11 +228,6 @@
 
     <!-- 5. Featured project. Figures are opportunities identified, not realised results (decision D14). -->
     <section class="project" data-theme="brown" aria-labelledby="project-title">
-      <div class="wrap">
-        <div class="banner" data-reveal>
-          <img src="assets/img/project-farmland.webp" alt="" width="2000" height="857" loading="lazy">
-        </div>
-      </div>
       <div class="wrap project__grid">
         <div class="project__text" data-reveal>
           <p class="eyebrow">Featured project</p>
@@ -210,25 +239,31 @@
             <a class="link" href="projects.html">See all projects <span class="btn__arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="stats" data-stats>
-          <p class="stats__label">The programmes identified opportunities for:</p>
-          <dl>
-            <div class="stat" style="--v: 30">
-              <dt class="stat__num"><span data-count="30">30</span>%</dt>
-              <dd>improvement in cash flow</dd>
-              <span class="stat__bar" aria-hidden="true"><span></span></span>
+        <div class="results" data-reveal data-stats>
+          <img class="results__photo" src="assets/img/project-landscape-05.webp" alt="" width="1200" height="1790" loading="lazy">
+          <div class="results__card">
+            <p class="results__title">We identified <em>opportunities</em> for:</p>
+            <div class="results__body">
+              <img class="results__donut" src="assets/img/project-graphic-donut.webp" alt="" width="600" height="601" loading="lazy">
+              <dl class="results__list">
+                <div class="results__item results__item--moss">
+                  <svg class="results__key" aria-hidden="true" width="20" height="18" viewBox="0 0 23.44 20.85"><path d="M1.72 10.42 6.07 1.72h11.3l4.35 8.7-4.35 8.71H6.07z" fill="#34370A" stroke="#34370A" stroke-width="3.44" stroke-linejoin="round"/></svg>
+                  <dt><span data-count="30">30</span>%</dt>
+                  <dd>Improvement in cash flow</dd>
+                </div>
+                <div class="results__item results__item--chalk">
+                  <svg class="results__key" aria-hidden="true" width="20" height="18" viewBox="0 0 23.44 20.85"><path d="M1.72 10.42 6.07 1.72h11.3l4.35 8.7-4.35 8.71H6.07z" fill="#FAF1EA" stroke="#FAF1EA" stroke-width="3.44" stroke-linejoin="round"/></svg>
+                  <dt><span data-count="20">20</span>%</dt>
+                  <dd>Reduction in Scope&nbsp;3 emissions</dd>
+                </div>
+                <div class="results__item results__item--lilac">
+                  <svg class="results__key" aria-hidden="true" width="20" height="18" viewBox="0 0 23.44 20.85"><path d="M1.72 10.42 6.07 1.72h11.3l4.35 8.7-4.35 8.71H6.07z" fill="#DBABF4" stroke="#DBABF4" stroke-width="3.44" stroke-linejoin="round"/></svg>
+                  <dt><span data-count="10">10</span>%</dt>
+                  <dd>Cost savings</dd>
+                </div>
+              </dl>
             </div>
-            <div class="stat" style="--v: 10">
-              <dt class="stat__num"><span data-count="10">10</span>%</dt>
-              <dd>cost savings</dd>
-              <span class="stat__bar" aria-hidden="true"><span></span></span>
-            </div>
-            <div class="stat" style="--v: 20">
-              <dt class="stat__num"><span data-count="20">20</span>%</dt>
-              <dd>reduction in Scope&nbsp;3 emissions</dd>
-              <span class="stat__bar" aria-hidden="true"><span></span></span>
-            </div>
-          </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -242,7 +277,7 @@
             <h2 id="process-title" class="h2">How we <em>work</em></h2>
           </header>
           <div class="process__media" data-reveal>
-            <img src="assets/img/process-conversation.webp" alt="" width="1400" height="933" loading="lazy">
+            <img src="assets/img/process-trial-04.webp" alt="" width="687" height="1024" loading="lazy">
           </div>
         </div>
         <ol class="steps">
@@ -268,8 +303,8 @@
           </li>
           <li class="step" data-reveal>
             <span class="step__num">05</span>
-            <h3 class="step__title">Staying in touch</h3>
-            <p>Where there's further scope, we can expand the work. Either way, we stay in touch and check in about future support.</p>
+            <h3 class="step__title">Keep in touch</h3>
+            <p>Where there's scope, we can expand the work, and we'll stay in touch about future support.</p>
           </li>
         </ol>
       </div>
@@ -280,13 +315,13 @@
       <div class="wrap about__grid">
         <!-- AI-generated portrait, used until the photoshoot headshots arrive (decision D15). -->
         <div class="about__media" data-reveal>
-          <img src="assets/img/about-nishad.webp" alt="Nishad More" width="912" height="1162" loading="lazy">
+          <img src="assets/img/about-nishad-trial-02.webp" alt="Nishad More" width="896" height="1200" loading="lazy">
         </div>
         <div class="about__text">
           <p class="eyebrow" data-reveal>About</p>
           <h2 id="about-title" class="h2" data-reveal>Why I started <em>Terraly</em></h2>
-          <p class="lede" data-reveal>I'm Nishad More, founder of Terraly.</p>
-          <p data-reveal>I spent [X] years in procurement and supply chain consulting at a large firm, where I built a niche in sustainability. I've always been entrepreneurial, with a passion for sustainability, so I set out to build a new practice from within. When I'd taken that as far as it could go, I left to build something of my own.</p>
+          <p class="lede" data-reveal>Hello! I'm <em>Nishad More</em>, founder of Terraly.</p>
+          <p data-reveal>From 2018, I worked in procurement and supply chain consulting at a large firm, where I built a niche in sustainability. I've always been entrepreneurial, with a passion for sustainability, so I set out to build a new practice from within. When I'd taken that as far as it could go, I left to build something of my own.</p>
           <p data-reveal>Terraly is the consultancy I wanted to build, combining a human approach with specialist expertise. We keep up with industry trends and bring new ideas to the table, rather than reusing cookie-cutter programmes. Every client gets agility, fresh thinking and a personal approach.</p>
           <p data-reveal><a class="link" href="https://www.linkedin.com/in/nishadmore1/" target="_blank" rel="noopener">Connect on LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
@@ -300,8 +335,8 @@
           <img src="assets/img/closing-fields.webp" alt="" width="2400" height="1761" loading="lazy">
         </div>
         <div class="closing__content wrap">
-          <h2 id="closing-title" class="closing__title"><span class="light">Start with a</span> <em>conversation.</em></h2>
-          <p>Tell us what you're working on. We'll cut through the noise and tell you exactly what you need.</p>
+          <h2 id="closing-title" class="closing__title">Every project starts with a <em>conversation</em></h2>
+          <p>Every engagement is shaped around what you actually need. Tell us what you're aiming for, and we'll take it from there.</p>
           <a class="btn" href="contact.html">Book a call <span class="btn__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
