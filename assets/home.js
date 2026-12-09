@@ -143,7 +143,8 @@
     if (!card) return;
     card.parentElement.parentElement.scrollLeft = 0;
     const top = services.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + card.offsetLeft, behavior: 'instant' });
+    if (window.Terraly.lenis) window.Terraly.lenis.scrollTo(top + card.offsetLeft, { immediate: true });
+    else window.scrollTo({ top: top + card.offsetLeft, behavior: 'instant' });
   });
 
   onScroll((vh) => {

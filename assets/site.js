@@ -87,8 +87,13 @@
     requestAnimationFrame(() => { queued = false; update(); });
   };
 
+  // Smooth scrolling (motion only). A high lerp, the share of the remaining distance covered each frame, keeps the
+  // trailing short so scrolling doesn't feel floaty. Touch scrolling stays native. Lenis moves the real page scroll,
+  // so the scroll listener below and the sticky sections work as they do without it.
+  const lenis = motion && window.Lenis ? new window.Lenis({ lerp: 0.16, autoRaf: true }) : null;
+
   window.Terraly = {
-    motion, clamp, ease,
+    motion, clamp, ease, lenis,
     onScroll(fn) { handlers.push(fn); },
   };
 

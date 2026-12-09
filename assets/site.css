@@ -101,6 +101,11 @@ html:not(.motion) [data-theme="sage"], body[data-theme="sage"] {
 html:not(.motion) [data-theme] { background: var(--bg); color: var(--fg); }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+/* Required by Lenis, the smooth scrolling library (assets/vendor/lenis.min.js). */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
