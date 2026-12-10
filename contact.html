@@ -120,11 +120,11 @@
     </section>
 
     <!-- 4. FAQ. <details> works without JavaScript; contact.js only animates the opening. -->
-    <section class="faq" data-theme="chalk" aria-labelledby="faq-title">
+    <section class="faq" id="faq" data-theme="chalk" aria-labelledby="faq-title">
       <div class="wrap faq__grid">
         <header class="section-head faq__head" data-reveal>
           <p class="eyebrow">FAQ</p>
-          <h2 id="faq-title" class="h2">Before <em>you book</em></h2>
+          <h2 id="faq-title" class="h2">Before <em>you get in touch</em></h2>
         </header>
         <div class="faq__list" data-reveal>
           <details class="qa">
@@ -175,17 +175,41 @@
   </main>
 
   <footer class="footer" data-theme="brown">
-    <div class="wrap footer__grid">
-      <a class="footer__logo" href="index.html" aria-label="Terraly home">
-        <svg aria-hidden="true"><use href="#logo"/></svg>
-      </a>
-      <ul class="footer__links">
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
-        <li><a href="mailto:hi@terraly.co">hi@terraly.co</a></li>
-        <li><a href="https://www.linkedin.com/in/nishadmore1/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-      </ul>
-      <p class="footer__small">© 2026 Terraly · <a href="privacy.html">Privacy policy</a></p>
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="footer__logo" href="index.html" aria-label="Terraly home">
+          <svg aria-hidden="true"><use href="#logo"/></svg>
+        </a>
+        <nav class="footer__cols" aria-label="Footer">
+          <div class="footer__col">
+            <h2 class="footer__head">Learn</h2>
+            <ul>
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="index.html#process">Process</a></li>
+              <li><a href="contact.html#faq">FAQs</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__head">Explore</h2>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__head">Get in touch</h2>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/nishadmore1/" target="_blank" rel="noopener"><svg class="footer__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M6.286 5.979h2.476v1.234c.357-.71 1.271-1.347 2.645-1.347 2.634 0 3.26 1.412 3.26 4.003v4.798H12v-4.208c0-1.476-.357-2.308-1.265-2.308-1.259 0-1.782.897-1.782 2.307v4.209H6.286V5.979ZM1.713 14.553H4.38V5.866H1.713v8.687ZM4.762 3.033a1.7 1.7 0 0 1-.502 1.202 1.72 1.72 0 0 1-1.213.498 1.73 1.73 0 0 1-1.212-.498 1.7 1.7 0 0 1-.502-1.202c0-.451.18-.883.502-1.202a1.72 1.72 0 0 1 1.212-.498c.455 0 .891.18 1.213.498.322.319.502.751.502 1.202Z"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="mailto:hi@terraly.co"><svg class="footer__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M13.333 2.667H2.667c-.734 0-1.327.6-1.327 1.333L1.333 12c0 .733.6 1.333 1.334 1.333h10.666c.734 0 1.334-.6 1.334-1.333V4c0-.733-.6-1.333-1.334-1.333Zm-.266 2.833L8.353 8.447a.67.67 0 0 1-.706 0L2.933 5.5a.567.567 0 1 1 .6-.96L8 7.333l4.467-2.793a.567.567 0 1 1 .6.96Z"/></svg>hi@terraly.co</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__small"><span>© 2026 Terraly</span><a href="privacy.html">Privacy policy</a></p>
+        <p class="footer__small"><span>Sustainable procurement consultancy</span></p>
+      </div>
     </div>
   </footer>
 </body>

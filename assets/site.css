@@ -225,12 +225,26 @@ body[data-nav="dark"] .nav.is-scrolled .nav__inner { background: rgb(30 13 10 / 
 /* ---------- Footer ---------- */
 .footer { padding-block: clamp(3rem, 8vh, 5rem); }
 html:not(.motion) .footer { background: var(--brown); color: var(--chalk); }
-.footer__grid { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 2.5rem 4rem; }
 .footer__logo svg { width: 9rem; }
-.footer__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem 2rem; font-weight: 500; }
-.footer__links a, .footer__small a { text-decoration: none; }
-.footer__links a:hover, .footer__small a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.footer__small { grid-column: 1 / -1; padding-top: 2rem; border-top: 1px solid var(--rule); font-size: .88rem; color: var(--muted); }
+.footer__cols { display: flex; flex-wrap: wrap; gap: 2rem 4rem; }
+.footer__col { min-width: 7.3rem; padding-left: 1rem; border-left: 1px solid var(--rule); }
+.footer__head { margin-bottom: .5rem; font-family: var(--serif); font-weight: 700; font-size: 1rem; line-height: 1.55; }
+.footer__col ul { display: grid; gap: .5rem; font-weight: 300; line-height: 1.55; }
+.footer__col a { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
+.footer__icon { flex: none; }
+.footer__col a:hover, .footer__small a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer__bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+}
+.footer__small { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 0; font-size: .875rem; font-weight: 300; line-height: 1.55; }
+.footer__small a { text-decoration: none; }
+/* An orange dot between items, as in the brand's footer design. */
+.footer__small > * + *::before {
+  content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 .75rem; vertical-align: middle;
+  border-radius: 50%; background: var(--orange);
+}
 
 /* =========================================================
    Scroll-driven motion. Only applies when the visitor hasn't
@@ -258,6 +272,4 @@ html:not(.motion) .footer { background: var(--brown); color: var(--chalk); }
 @media (max-width: 699px) {
   body { font-size: 1rem; }
   .nav__inner { padding-left: .9rem; }
-  .footer__grid { grid-template-columns: minmax(0, 1fr); }
-  .footer__links { justify-content: flex-start; }
 }
