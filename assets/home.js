@@ -179,7 +179,7 @@
     hero.style.setProperty('--swap', swap.toFixed(3));
 
     const vr = venn.getBoundingClientRect();
-    const v = ease(clamp((vh - vr.top) / (vh * 0.75)));
+    const v = ease(clamp((vh * 1.1 - (vr.top + vr.height / 2)) / (vh * 0.8)));
     const shift = 75 * v;
     venn.querySelectorAll('[data-c="a"]').forEach((c) => c.setAttribute('cx', 150 + shift));
     venn.querySelectorAll('[data-c="b"]').forEach((c) => c.setAttribute('cx', 450 - shift));
