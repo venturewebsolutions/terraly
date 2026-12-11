@@ -265,6 +265,15 @@
 }
 .motion .hero__content { opacity: calc(1 - var(--t)); transform: translateY(calc(var(--t) * -6vh)); }
 
+/* On load: the hero text rises in one piece after another. */
+.motion :is(.hero__title, .hero__sub, .hero__text .btn, .opps, .hero__strip) { animation: hero-rise .8s var(--ease) backwards; }
+.motion .hero__title { animation-delay: .1s; }
+.motion .hero__sub { animation-delay: .2s; }
+.motion .hero__text .btn { animation-delay: .3s; }
+.motion .opps { animation-delay: .4s; }
+.motion .hero__strip { animation-delay: .5s; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } }
+
 .motion .intro { position: relative; z-index: 1; margin-top: calc(-100vh - var(--pin)); margin-top: calc(-100svh - var(--pin)); }
 .motion .intro__lead { height: calc(100vh + var(--pin)); height: calc(100svh + var(--pin)); padding-block: 0; }
 .motion .intro__pin {
