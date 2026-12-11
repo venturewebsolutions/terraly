@@ -1,4 +1,4 @@
-name: Deploy prototype to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -15,11 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       # Only the top-level pages and assets are served, so no other file committed here can end up on the public site.
@@ -30,5 +27,15 @@ jobs:
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+
+  # Deploying in a separate job gives GitHub time to list the uploaded artifact.
+  # In one job, deploy-pages looked for it under half a second after upload and found nothing.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
